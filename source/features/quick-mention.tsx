@@ -10,6 +10,7 @@ import getCommentAuthor from '../github-helpers/get-comment-author.js';
 import {getLoggedInUser, isArchivedRepoAsync, scrollIntoViewIfNeeded} from '../github-helpers/index.js';
 import {commentMenuButton, legacyCommentField, prCommentMenu} from '../github-helpers/selectors.js';
 import {appendBefore} from '../helpers/dom-utils.js';
+import {t} from '../helpers/locale.js';
 import onElementRemoval from '../helpers/on-element-removal.js';
 import observe, {waitForElement} from '../helpers/selector-observer.js';
 
@@ -66,7 +67,9 @@ async function addQuickMentionIssue(menuButton: HTMLButtonElement, {signal}: Sig
 
 	const mentionButton = (
 		<button
-			ref={withTooltipRef(`在新评论中提及 ${prefixUserMention(author)}`)}
+			ref={withTooltipRef(
+				t(`Mention ${prefixUserMention(author)} in a new comment`, '在新评论中提及 ' + prefixUserMention(author)),
+			)}
 			type="button"
 			className="Button Button--iconOnly Button--invisible Button--small"
 			onClick={() => {
@@ -101,10 +104,15 @@ function addQuickMentionPr(commentDropdown: HTMLDetailsElement): void {
 
 	const mentionButton = (
 		<button
-			ref={withTooltipRef(`在新评论中提及 ${prefixUserMention(author)}`)}
+			ref={withTooltipRef(
+				t(`Mention ${prefixUserMention(author)} in a new comment`, '在新评论中提及 ' + prefixUserMention(author)),
+			)}
 			type="button"
 			className="timeline-comment-action btn-link rgh-quick-mention"
-			aria-label={`在新评论中提及 ${prefixUserMention(author)}`}
+			aria-label={t(
+				`Mention ${prefixUserMention(author)} in a new comment`,
+				'在新评论中提及 ' + prefixUserMention(author),
+			)}
 			onClick={() => {
 				mentionUser(author, comment);
 			}}

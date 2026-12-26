@@ -1,9 +1,13 @@
 <svelte:options customElement="rgh-graphql" />
 
 <script lang="ts">
+	// eslint-disable-next-line import-x/no-unassigned-import -- Resolve locale before rendering the custom element.
+	import './helpers/locale-ready.js';
+
 	import type {JsonObject} from 'type-fest';
 
 	import api from './github-helpers/api.js';
+	import {currentLanguage, t} from './helpers/locale.js';
 	import Header from './options/header.svelte';
 
 	let query = $state(`viewer {
@@ -48,7 +52,9 @@
 
 		const parsed = JSON.parse(trimmed) as unknown;
 		if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-			throw new TypeError('变量必须是 JSON 对象。');
+			throw new TypeError(
+				t('Variables must be a JSON object.', '变量必须是 JSON 对象。'),
+			);
 		}
 
 		return parsed as JsonObject;
@@ -89,13 +95,18 @@
 		form?.requestSubmit();
 		event.preventDefault();
 	}
+	document.documentElement.lang = currentLanguage();
+	document.title = t(
+		'GraphQL Tester - Refined GitHub',
+		'GraphQL 测试工具 - Refined GitHub',
+	);
 </script>
 
 <main>
-	<Header title="GraphQL 测试工具"></Header>
+	<Header title={t('GraphQL tester', 'GraphQL 测试工具')}></Header>
 
 	<form bind:this={form} onsubmit={runQuery}>
-		<label for="query">查询</label>
+		<label for="query">{t('Query', '查询')}</label>
 		<textarea
 			id="query"
 			spellcheck="false"
@@ -105,7 +116,9 @@
 			onkeydown={submitOnShortcut}
 		></textarea>
 
-		<label for="variables">变量（JSON，可选）</label>
+		<label for="variables">{
+			t('Variables (JSON, optional)', '变量（JSON，可选）')
+		}</label>
 		<textarea
 			id="variables"
 			spellcheck="false"
@@ -117,9 +130,11 @@
 			onkeydown={submitOnShortcut}
 		></textarea>
 
-		<button disabled={loading}>{loading ? '运行中…' : '执行查询'}</button>
+		<button disabled={loading}>{
+			loading ? t('Running…', '运行中…') : t('Run query', '执行查询')
+		}</button>
 
-		<label for="response">响应</label>
+		<label for="response">{t('Response', '响应')}</label>
 		<textarea
 			id="response"
 			readonly

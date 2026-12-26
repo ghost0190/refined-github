@@ -2,6 +2,7 @@
 	import prettyBytes from 'pretty-bytes';
 	import {onMount} from 'svelte';
 
+	import {t} from '../helpers/locale.js';
 	import {
 		getStorageBytesInUse,
 		getStoredItemSize,
@@ -55,7 +56,10 @@
 <output>
 	{
 		available < 100_000
-		? `仅剩 ${prettyBytes(available)}`
-		: `已使用 ${prettyBytes(used)}`
+		? t(
+			`Only ${prettyBytes(available)} available`,
+			`仅剩 ${prettyBytes(available)}`,
+		)
+		: t(`${prettyBytes(used)} used`, `已使用 ${prettyBytes(used)}`)
 	}
 </output>

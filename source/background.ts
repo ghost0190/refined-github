@@ -14,6 +14,7 @@ import {doesBrowserActionOpenOptions} from './helpers/feature-utils.js';
 import {styleHotfixes} from './helpers/hotfix.js';
 import isDevelopmentVersion from './helpers/is-development-version.js';
 import {fetchText} from './helpers/isomorphic-fetch.js';
+import {onLanguageChange, t} from './helpers/locale.js';
 import safeCreateTab from './helpers/safe-create-tab.js';
 import optionsStorage from './options-storage.js';
 import addIdentifyFeatureContextMenu from './options/identify-feature.js';
@@ -29,13 +30,19 @@ if (hasRequiredPermissions()) {
 }
 
 // Add "Reload without content scripts" functionality
-addReloadWithoutContentScripts();
-addIdentifyFeatureContextMenu();
+function refreshLocalizedMenus(): void {
+	addReloadWithoutContentScripts();
+	addIdentifyFeatureContextMenu();
+	customizeNoAllUrlsErrorMessage(
+		t(
+			'Refined GitHub is not meant to run on every website. If you’re looking to enable it on GitHub Enterprise, follow the instructions in the Options page.',
+			'Refined GitHub 不适用于所有网站。若要在 GitHub Enterprise 使用，请按设置页说明操作。',
+		),
+	);
+}
 
-// Extend the error message for the "No All URLs" bugfix
-customizeNoAllUrlsErrorMessage(
-	'Refined GitHub 不适用于所有网站。若要在 GitHub Enterprise 使用，请按设置页说明操作。',
-);
+refreshLocalizedMenus();
+onLanguageChange(refreshLocalizedMenus);
 
 handleMessages({
 	async ping(): Promise<string> {

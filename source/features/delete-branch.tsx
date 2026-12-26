@@ -10,6 +10,7 @@ import api from '../github-helpers/api.js';
 import getCurrentGitRef from '../github-helpers/get-current-git-ref.js';
 import {buildRepoUrl, visitAjaxedPage} from '../github-helpers/index.js';
 import showToast from '../github-helpers/toast.js';
+import {t} from '../helpers/locale.js';
 import observe from '../helpers/selector-observer.js';
 
 async function deleteBranch(branchName: string): Promise<void> {
@@ -25,7 +26,7 @@ async function deleteBranch(branchName: string): Promise<void> {
 async function handleClickDeletion(): Promise<void> {
 	const branchName = getCurrentGitRef()!;
 
-	if (!confirm(`\`${branchName}\` 将被删除。确认删除吗？`)) {
+	if (!confirm(t(`\`${branchName}\` will be deleted. Are you sure?`, `\`${branchName}\` 将被删除。确认删除吗？`))) {
 		return;
 	}
 

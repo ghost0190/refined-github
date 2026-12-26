@@ -7,6 +7,7 @@ import features from '../feature-manager.js';
 import api from '../github-helpers/api.js';
 import {getCleanPathname, getLoggedInUser} from '../github-helpers/index.js';
 import attachElement from '../helpers/attach-element.js';
+import {t} from '../helpers/locale.js';
 
 const doesUserFollow = new CachedFunction('user-follows', {
 	async updater(userA: string, userB: string): Promise<boolean> {
@@ -26,7 +27,7 @@ async function init(): Promise<void> {
 
 	const target = await elementReady('.js-profile-editable-area [href$="?tab=following"]');
 	attachElement(target, {
-		after: () => <span className="color-fg-muted"> · 关注了你</span>,
+		after: () => <span className="color-fg-muted">{t(' · Follows you', ' · 关注了你')}</span>,
 	});
 }
 

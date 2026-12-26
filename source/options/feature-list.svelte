@@ -5,8 +5,13 @@
 	import {is} from '../helpers/css-selectors.js';
 	import highlightText from '../helpers/highlight-text.js';
 	import {brokenFeatures} from '../helpers/hotfix.js';
+	import {currentLanguage, t} from '../helpers/locale.js';
 	import FeatureItem from './feature-item.svelte';
-	import {getFeatureSearchText, getSearchKeywords, localizeDescription} from './feature-search.js';
+	import {
+		getFeatureSearchText,
+		getSearchKeywords,
+		localizeDescription,
+	} from './feature-search.js';
 
 	let filterText = $state('');
 	let list = $state<HTMLElement>();
@@ -44,15 +49,18 @@
 <p>
 	<input
 		type="text"
-		placeholder="搜索功能（支持中文或英文 ID）"
+		placeholder={t('Find features', '搜索功能（支持中文或英文 ID）')}
 		spellcheck="false"
 		autocomplete="off"
 		autocapitalize="off"
 		bind:value={filterText}
 	>
-	<small style:opacity="80%">
-		找不到功能？请使用下方的“识别功能”。
-	</small>
+	<small style:opacity="80%">{
+		t(
+			' Use the "Identify feature" section below if you can\'t find what you\'re looking for. ',
+			' 找不到功能？请使用下方的“识别功能”。 ',
+		)
+	}</small>
 </p>
 
 {#await hotfixesPromise then fixes}
@@ -77,7 +85,7 @@
 			>
 				<FeatureItem
 					id={feature.id}
-					description={localizeDescription(feature.id, feature.description)}
+					description={localizeDescription(feature.id, feature.description, currentLanguage())}
 					screenshot={feature.screenshot}
 					hotfixIssue={hotfixIssue}
 				/>

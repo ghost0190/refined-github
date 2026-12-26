@@ -15,6 +15,7 @@ import {altKey} from '../github-helpers/hotkey.js';
 import {buildRepoUrl, getForkedRepo, getRepo} from '../github-helpers/index.js';
 import addNotice from '../github-helpers/notice-bar.js';
 import showToast from '../github-helpers/toast.js';
+import {t} from '../helpers/locale.js';
 import observe from '../helpers/selector-observer.js';
 
 const tooltip = {label: 'Instant deletion via', shortcut: altKey + ' click'} as const;
@@ -68,7 +69,9 @@ async function handleAltClick(event: DelegateEvent<MouseEvent, HTMLElement>): Pr
 	$optional<HTMLDialogElement>('#' + event.delegateTarget.getAttribute('data-show-dialog-id')!)?.close();
 
 	const {nameWithOwner} = getRepo()!;
-	if (!confirm(`⚠️${nameWithOwner}⚠️ 将被删除。确认删除吗？`)) {
+	if (
+		!confirm(t(`⚠️${nameWithOwner}⚠️ will be deleted. Are you sure?`, `⚠️${nameWithOwner}⚠️ 将被删除。确认删除吗？`))
+	) {
 		return;
 	}
 

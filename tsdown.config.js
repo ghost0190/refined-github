@@ -95,6 +95,7 @@ export default defineConfig([
 		root: 'source',
 		copy: [
 			{from: 'source/manifest.json', to: 'distribution'},
+			{from: 'source/_locales', to: 'distribution'},
 			{from: 'source/*.{html,png,js}', to: 'distribution/assets'},
 		],
 		plugins: [

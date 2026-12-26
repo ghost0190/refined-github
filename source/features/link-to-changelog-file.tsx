@@ -7,6 +7,7 @@ import {withTooltipRef} from '../components/tooltip.js';
 import features from '../feature-manager.js';
 import api from '../github-helpers/api.js';
 import {buildRepoUrl, getRepo} from '../github-helpers/index.js';
+import {t} from '../helpers/locale.js';
 import GetFilesOnRoot from './link-to-changelog-file.gql';
 
 const changelogFiles =
@@ -51,11 +52,11 @@ async function init(): Promise<void | false> {
 	const navbar = await elementReady(releasesOrTagsNavbarSelector);
 	navbar!.append(
 		<a
-			ref={withTooltipRef({label: `查看 ${changelog} 文件`, direction: 'n'})}
+			ref={withTooltipRef({label: t(`View the ${changelog} file`, `查看 ${changelog} 文件`), direction: 'n'})}
 			className="subnav-item"
 			href={buildRepoUrl('blob', 'HEAD', changelog)}
 		>
-			<span>更新日志</span>
+			<span>{t('Changelog', '更新日志')}</span>
 		</a>,
 	);
 }

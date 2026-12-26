@@ -1,5 +1,6 @@
 <script lang="ts">
 	import {featuresMeta} from '../feature-data.js';
+	import {t} from '../helpers/locale.js';
 
 	let totalCount = $state(0);
 	let uncheckedCount = $state(0);
@@ -27,10 +28,13 @@
 		}
 
 		if (uncheckedCount === totalCount) {
-			return '（JavaScript 功能全部关闭）';
+			return t(
+				'(JS off… are you breaking up with me?)',
+				'（JavaScript 功能全部关闭）',
+			);
 		}
 
-		return `（已关闭 ${uncheckedCount} 项）`;
+		return t(`(${uncheckedCount} off)`, `（已关闭 ${uncheckedCount} 项）`);
 	});
 
 	$effect(() => {

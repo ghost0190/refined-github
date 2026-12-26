@@ -1,9 +1,9 @@
 {
 	"$schema": "https://json.schemastore.org/chrome-manifest",
-	"name": "Refined GitHub 简体中文",
+	"name": "Refined GitHub",
 	"version": "0.0.0",
-	"version_name": "2026.12.24-317a7a6 中文试用版",
-	"description": "简化 GitHub 界面并添加实用功能（社区简体中文改版）",
+	"version_name": "2026.12.26-317a7a6 bilingual preview",
+	"description": "__MSG_extensionDescription__",
 	"homepage_url": "https://github.com/refined-github/refined-github",
 	"manifest_version": 3,
 	"minimum_chrome_version": "140",
@@ -12,7 +12,9 @@
 			"id": "{a4c4eda4-fb84-4a84-b4a1-f7c1cbf2a1ad}",
 			"strict_min_version": "133.0",
 			"data_collection_permissions": {
-				"required": ["none"]
+				"required": [
+					"none"
+				]
 			}
 		},
 		"gecko_android": {
@@ -70,8 +72,13 @@
 	],
 	"web_accessible_resources": [
 		{
-			"resources": ["assets/*"],
-			"matches": ["https://*/*"]
+			"resources": [
+				"assets/*"
+			],
+			"matches": [
+				"https://*/*"
+			]
 		}
-	]
+	],
+	"default_locale": "en"
 }

@@ -14,6 +14,7 @@ import GitHubFileUrl from '../github-helpers/github-file-url.js';
 import {buildRepoUrl, isPermalink} from '../github-helpers/index.js';
 import addNotice from '../github-helpers/notice-bar.js';
 import {commentMenuButton, commentSelector, prCommentMenu} from '../github-helpers/selectors.js';
+import {t} from '../helpers/locale.js';
 import observe from '../helpers/selector-observer.js';
 import GetCommitAtDate from './comments-time-machine-links.gql';
 import {saveOriginalHref} from './last-update-sort.js';
@@ -113,7 +114,7 @@ function addDropdownLink(menu: HTMLElement, timestamp: string): void {
 			href={buildRepoUrl(`tree/HEAD@{${timestamp}}`)}
 			className={cx('dropdown-item btn-link', linkifiedUrlClass)}
 			role="menuitem"
-			title="浏览这一天的仓库版本"
+			title={t('Browse repository like it appeared on this day', '浏览这一天的仓库版本')}
 		>
 			View repo at this time
 		</a>,
@@ -136,7 +137,7 @@ function addDropdownLinkReact({delegateTarget}: DelegateEvent): void {
 			href={buildRepoUrl(`tree/HEAD@{${timestamp}}`)}
 			className={cx(menuItemContentWrapper.className, linkifiedUrlClass)}
 			role="menuitem"
-			title="浏览这一天的仓库版本"
+			title={t('Browse repository like it appeared on this day', '浏览这一天的仓库版本')}
 			aria-keyshortcuts="v"
 		/>
 	);

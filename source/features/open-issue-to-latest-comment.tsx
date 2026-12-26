@@ -6,6 +6,7 @@ import {$, closestElement, elementExists} from 'select-dom';
 
 import features from '../feature-manager.js';
 import {commentBoxHashIssue, commentBoxHashPr, commentsCountInLists} from '../github-helpers/selectors.js';
+import {t} from '../helpers/locale.js';
 import observe from '../helpers/selector-observer.js';
 
 function getHash(type: 'issue' | 'pr'): string {
@@ -30,7 +31,7 @@ function linkify(item: HTMLElement): void {
 		if (!elementExists(':scope > .rgh-latest-comment-link', item)) {
 			item.append(
 				<a href={url.href} className="rgh-latest-comment-link">
-					<span className="sr-only">最新评论</span>
+					<span className="sr-only">{t('Latest comment', '最新评论')}</span>
 				</a>,
 			);
 		}

@@ -9,6 +9,7 @@ import api from '../github-helpers/api.js';
 import getPrInfo from '../github-helpers/get-pr-info.js';
 import {getBranches} from '../github-helpers/pr-branches.js';
 import showToast from '../github-helpers/toast.js';
+import {t} from '../helpers/locale.js';
 import observe from '../helpers/selector-observer.js';
 
 const leftToRightMark = '\u{200E}';
@@ -69,7 +70,7 @@ async function discardChanges(
 		: restoreOldFile; // Changes
 
 	const {nameWithOwner, branch: prBranch} = getBranches().head;
-	progress('正在提交…');
+	progress(t('Committing…', '正在提交…'));
 
 	await api.v4(
 		`
@@ -126,7 +127,7 @@ async function handleClick(event: DelegateEvent<MouseEvent, HTMLButtonElement>):
 	const filenames = getFilenames(menuItem);
 
 	const commitTitle = prompt(
-		'确定要放弃这些修改吗？请输入提交标题',
+		t('Are you sure you want to discard these changes? Enter the commit title', '确定要放弃这些修改吗？请输入提交标题'),
 		'Discard changes to ' + filenames.original,
 	);
 
@@ -135,8 +136,8 @@ async function handleClick(event: DelegateEvent<MouseEvent, HTMLButtonElement>):
 	}
 
 	await showToast(async progress => discardChanges(progress, filenames.original, filenames.new, commitTitle), {
-		message: '正在加载信息…',
-		doneMessage: '已放弃修改',
+		message: t('Loading info…', '正在加载信息…'),
+		doneMessage: t('Changes discarded', '已放弃修改'),
 	});
 
 	// Hide file from view
@@ -158,7 +159,7 @@ function addLegacyMenuItem(editFile: HTMLAnchorElement): void {
 			role="menuitem"
 			type="button"
 		>
-			放弃修改
+			{t(' Discard changes ', ' 放弃修改 ')}
 		</button>,
 	);
 }
@@ -181,7 +182,7 @@ function handleMenuOpening({delegateTarget: menuButton}: DelegateEvent): void {
 		link.ariaKeyShortcuts = 'd';
 		link.removeAttribute('href');
 		link.removeAttribute('aria-labelledby');
-		$('[class^="prc-ActionList-ItemLabel"]', discardItem).textContent = '放弃修改';
+		$('[class^="prc-ActionList-ItemLabel"]', discardItem).textContent = t('Discard changes', '放弃修改');
 		$('[class^="prc-ActionList-LeadingVisual"]', discardItem).replaceChildren(<UndoIcon />);
 
 		editFile.after(discardItem);

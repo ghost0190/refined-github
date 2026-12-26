@@ -1,12 +1,16 @@
 <svelte:options customElement="rgh-welcome" />
 
 <script lang="ts">
+	// eslint-disable-next-line import-x/no-unassigned-import -- Resolve locale before rendering the custom element.
+	import './helpers/locale-ready.js';
+
 	// eslint-disable-next-line import-x/no-unassigned-import -- Side effects
 	import 'webext-bugs/target-blank';
 
 	import {onMount} from 'svelte';
 
 	import {hasValidGitHubComToken} from './github-helpers/github-token.js';
+	import {currentLanguage, t} from './helpers/locale.js';
 	import optionsStorage from './options-storage.js';
 	import Header from './options/header.svelte';
 
@@ -66,7 +70,7 @@
 			stepValid = 3;
 			tokenError = '';
 		} else {
-			tokenError = '令牌无效';
+			tokenError = t('Invalid token', '令牌无效');
 		}
 	}
 
@@ -80,10 +84,14 @@
 			stepVisible = 2;
 		}, 500);
 	});
+	document.documentElement.lang = currentLanguage();
+	document.title = t('Refined GitHub', '欢迎使用 Refined GitHub');
 </script>
 
 <main class={{dimmed: stepValid === 3}}>
-	<Header title="欢迎使用 Refined GitHub"></Header>
+	<Header
+		title={t('Welcome to Refined GitHub', '欢迎使用 Refined GitHub')}
+	></Header>
 
 	<div class="content">
 		<ul>
@@ -95,12 +103,10 @@
 				}}
 			>
 				{#if stepValid === 0}
-					<button onclick={grantPermissions}>授权</button>
-				{:else}
-					授权
-				{/if}
-				扩展访问 github.com
-			</li>
+					<button onclick={grantPermissions}>{t(' Grant ', '授权')}</button>
+				{:else}{t(' Grant ', ' 授权 ')}{/if}{
+					t(' the extension access to github.com ', ' 扩展访问 github.com ')
+				}</li>
 
 			<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 			<!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -116,15 +122,14 @@
 				<a
 					href="https://github.com/settings/tokens/new?description=Refined%20GitHub&scopes=repo,read:project,workflow&default_expires_at=none"
 					onclick={markSecondStep}
-				>
-					生成令牌
-				</a>
-				以确保各项功能正确运行。
-				<a
+				>{t(' Generate a token ', ' 生成令牌 ')}</a>{
+					t(
+						' to ensure that every feature works correctly. ',
+						' 以确保各项功能正确运行。 ',
+					)
+				}<a
 					href="https://github.com/refined-github/refined-github/wiki/Security"
-				>
-					了解详情
-				</a>
+				>{t(' More info ', ' 了解详情 ')}</a>
 			</li>
 
 			<li
@@ -134,7 +139,7 @@
 					visible: stepVisible >= 3,
 				}}
 			>
-				<label for="token-input">粘贴令牌：</label>
+				<label for="token-input">{t('Paste token:', '粘贴令牌：')}</label>
 				<input
 					id="token-input"
 					type="text"
@@ -151,9 +156,9 @@
 	</div>
 
 	<footer>
-		<h2 class={['will-show', {visible: stepValid === 3}]}>
-			设置完成，正在跳转至
-			<a
+		<h2 class={['will-show', {visible: stepValid === 3}]}>{
+				t(' Setup complete, redirecting to ', ' 设置完成，正在跳转至 ')
+			}<a
 				class="hidden-link"
 				href="https://github.com/refined-github/refined-github/wiki"
 				target="_self"

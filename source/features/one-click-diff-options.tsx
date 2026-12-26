@@ -6,6 +6,7 @@ import CheckIcon from 'octicons-plain-react/Check';
 import {withTooltipRef} from '../components/tooltip.js';
 import features from '../feature-manager.js';
 import {registerHotkey} from '../github-helpers/hotkey.js';
+import {t} from '../helpers/locale.js';
 import observe from '../helpers/selector-observer.js';
 
 function isHidingWhitespace(): boolean {
@@ -32,7 +33,9 @@ function attachButtons(nativeDiffButtons: HTMLElement): void {
 	nativeDiffButtons.parentElement!.after(
 		<a
 			ref={withTooltipRef({
-				label: isHidingWhitespace() ? '显示空白变化' : '隐藏空白变化',
+				label: isHidingWhitespace()
+					? t('Show whitespace changes', '显示空白变化')
+					: t('Hide whitespace changes', '隐藏空白变化'),
 				shortcut: 'd w',
 			})}
 			href={getAlternateUrl()}

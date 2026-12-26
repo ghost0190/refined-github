@@ -6,9 +6,10 @@ import {getFeatureSearchText, getSearchKeywords, localizeDescription} from './fe
 
 describe('Simplified Chinese feature localization', () => {
 	it('provides a translation for every upstream feature without changing its identifier', () => {
-		expect(Object.keys(descriptionsZh).sort()).toEqual(featuresMeta.map(feature => feature.id).sort());
+		expect(Object.keys(descriptionsZh).toSorted()).toEqual(featuresMeta.map(feature => feature.id).toSorted());
 		for (const feature of featuresMeta) {
-			expect(localizeDescription(feature.id, feature.description)).toMatch(/\p{Script=Han}/u);
+			expect(localizeDescription(feature.id, feature.description, 'en')).toBe(feature.description);
+			expect(localizeDescription(feature.id, feature.description, 'zh-CN')).toMatch(/\p{Script=Han}/u);
 		}
 	});
 	it('keeps the English description for any future unknown feature', () => {

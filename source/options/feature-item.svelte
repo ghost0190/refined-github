@@ -2,6 +2,7 @@
 	import {$$ as querySelectorAll} from 'select-dom';
 
 	import DomChef from '../components/dom-chef.svelte';
+	import {t} from '../helpers/locale.js';
 	import {createRghIssueLink, getFeatureUrl} from '../helpers/rgh-links.js';
 
 	const {id, description, screenshot, hotfixIssue}: {
@@ -47,13 +48,13 @@
 <div class="info">
 	<label class="feature-name" for={fieldId}>{id}</label>
 	{#if hotfixIssue}
-		<span class="hotfix-notice">
-			（因以下问题禁用： <DomChef
-				as={() => createRghIssueLink(hotfixIssue, true)}
-			/>）
-		</span>
+		<span class="hotfix-notice">{
+				t(' (Disabled due to ', ' （因以下问题禁用： ')
+			}<DomChef as={() => createRghIssueLink(hotfixIssue, true)} />{
+				t(') ', '） ')
+			}</span>
 	{/if}
-	<a href={getFeatureUrl(id)} class="feature-link">源码</a>
+	<a href={getFeatureUrl(id)} class="feature-link">{t('source', '源码')}</a>
 	<input
 		bind:this={screenshotToggle}
 		hidden
@@ -65,9 +66,7 @@
 			href={screenshot}
 			class="screenshot-link"
 			onclick={toggleScreenshot}
-		>
-			预览截图
-		</a>
+		>{t(' screenshot ', ' 预览截图 ')}</a>
 	{/if}
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 	<div class="description">{@html description}</div>
@@ -77,7 +76,7 @@
 			src={screenshot}
 			loading="lazy"
 			class="screenshot"
-			alt={`${id} 功能截图`}
+			alt={t(`Screenshot of ${id} feature`, `${id} 功能截图`)}
 		/>
 	{/if}
 </div>

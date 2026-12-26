@@ -1,14 +1,13 @@
 import {getTokenInfo, tokenUser} from '../github-helpers/github-token.js';
+import {currentLanguage, t} from '../helpers/locale.js';
 
 export type TokenValidation = {user: string; message: string; scopes?: string[]};
 
 export class TokenExpiredError extends Error {
 	constructor() {
-		super('令牌已过期');
+		super(t('Token expired', '令牌已过期'));
 	}
 }
-
-const rtf = new Intl.RelativeTimeFormat('zh-CN', {numeric: 'auto'});
 
 export function getApiUrl(host?: string): string {
 	return !host || host === 'github.com'
@@ -21,7 +20,7 @@ export async function checkToken(
 	token: string,
 ): Promise<TokenValidation> {
 	if (token.length < 40) {
-		throw new Error('令牌长度不足');
+		throw new Error(t('Token is too short', '令牌长度不足'));
 	}
 
 	const [tokenInfo, user] = await Promise.all([
@@ -44,7 +43,8 @@ export async function checkToken(
 		const daysUntilExpiration = Math.ceil(
 			msUntilExpiration / (1000 * 60 * 60 * 24),
 		);
-		message += '，过期时间：' + rtf.format(daysUntilExpiration, 'day');
+		message += t(', expires ', '，过期时间：')
+			+ new Intl.RelativeTimeFormat(currentLanguage(), {numeric: 'auto'}).format(daysUntilExpiration, 'day');
 	}
 
 	return {user, message, scopes: tokenInfo.scopes};

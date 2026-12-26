@@ -4,6 +4,7 @@ import DownloadIcon from 'octicons-plain-react/Download';
 import {$, $optional} from 'select-dom';
 
 import features from '../feature-manager.js';
+import {t} from '../helpers/locale.js';
 import replaceElementTypeInPlace from '../helpers/recreate-element.js';
 import observe from '../helpers/selector-observer.js';
 
@@ -32,7 +33,7 @@ function add(menu: HTMLUListElement): void {
 	// Only on permalinks and archived repos
 	$optional('[id$="--trailing-visual"]', link)?.remove();
 
-	$('[id$="--label"]', link).textContent = '下载目录';
+	$('[id$="--label"]', link).textContent = t('Download directory', '下载目录');
 
 	menu.prepend(item);
 }

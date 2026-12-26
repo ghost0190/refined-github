@@ -2,9 +2,10 @@ import delegate, {type DelegateEvent} from 'delegate-it';
 import * as pageDetect from 'github-url-detection';
 
 import features from '../feature-manager.js';
+import {t} from '../helpers/locale.js';
 
 function handleSubmit(event: DelegateEvent<Event, HTMLElement>): void {
-	if (confirm('确定要发布此发行版吗？')) {
+	if (confirm(t('Are you sure you want to publish this release?', '确定要发布此发行版吗？'))) {
 		return;
 	}
 

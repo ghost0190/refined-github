@@ -22,6 +22,7 @@ import {
 	brokenFeaturesAsOptions,
 	preloadSyncLocalStrings,
 } from './helpers/hotfix.js';
+import {localeReady} from './helpers/locale.js';
 import ArrayMap from './helpers/map-of-arrays.js';
 import waitFor from './helpers/wait-for.js';
 import optionsStorage, {isFeatureDisabled, type RghOptions} from './options-storage.js';
@@ -85,6 +86,7 @@ const globalReady = new Promise<RghOptions>(async resolve => {
 		brokenFeatures.getCached(), // Cached first, they're fetched asynchronously down below
 		bisectFeatures(),
 		preloadSyncLocalStrings(),
+		localeReady,
 	]);
 
 	if (!willLoadContentScripts) {

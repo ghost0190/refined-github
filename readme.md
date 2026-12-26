@@ -2,6 +2,8 @@
 
 > Browser extension that simplifies the GitHub interface and adds useful features
 
+[简体中文](README.zh-CN.md)
+
 We use GitHub a lot and notice many annoyances we'd like to fix. So here be dragons.
 
 Our hope is that GitHub will notice and implement some of these much-needed improvements. So if you like any of these improvements, please open a discussion on [GitHub feedback](https://github.com/github-community/community/discussions) or contact [GitHub support](https://support.github.com/request) about doing it.
