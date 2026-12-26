@@ -34,7 +34,7 @@ addIdentifyFeatureContextMenu();
 
 // Extend the error message for the "No All URLs" bugfix
 customizeNoAllUrlsErrorMessage(
-	'Refined GitHub is not meant to run on every website. If you’re looking to enable it on GitHub Enterprise, follow the instructions in the Options page.',
+	'Refined GitHub 不适用于所有网站。若要在 GitHub Enterprise 使用，请按设置页说明操作。',
 );
 
 handleMessages({

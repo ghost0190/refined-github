@@ -4,11 +4,11 @@ export type TokenValidation = {user: string; message: string; scopes?: string[]}
 
 export class TokenExpiredError extends Error {
 	constructor() {
-		super('Token expired');
+		super('令牌已过期');
 	}
 }
 
-const rtf = new Intl.RelativeTimeFormat('en', {numeric: 'auto'});
+const rtf = new Intl.RelativeTimeFormat('zh-CN', {numeric: 'auto'});
 
 export function getApiUrl(host?: string): string {
 	return !host || host === 'github.com'
@@ -21,7 +21,7 @@ export async function checkToken(
 	token: string,
 ): Promise<TokenValidation> {
 	if (token.length < 40) {
-		throw new Error('Token is too short');
+		throw new Error('令牌长度不足');
 	}
 
 	const [tokenInfo, user] = await Promise.all([
@@ -44,7 +44,7 @@ export async function checkToken(
 		const daysUntilExpiration = Math.ceil(
 			msUntilExpiration / (1000 * 60 * 60 * 24),
 		);
-		message += ', expires ' + rtf.format(daysUntilExpiration, 'day');
+		message += '，过期时间：' + rtf.format(daysUntilExpiration, 'day');
 	}
 
 	return {user, message, scopes: tokenInfo.scopes};

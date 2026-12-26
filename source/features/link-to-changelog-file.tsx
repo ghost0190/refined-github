@@ -51,11 +51,11 @@ async function init(): Promise<void | false> {
 	const navbar = await elementReady(releasesOrTagsNavbarSelector);
 	navbar!.append(
 		<a
-			ref={withTooltipRef({label: `View the ${changelog} file`, direction: 'n'})}
+			ref={withTooltipRef({label: `查看 ${changelog} 文件`, direction: 'n'})}
 			className="subnav-item"
 			href={buildRepoUrl('blob', 'HEAD', changelog)}
 		>
-			<span>Changelog</span>
+			<span>更新日志</span>
 		</a>,
 	);
 }

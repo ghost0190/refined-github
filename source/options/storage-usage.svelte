@@ -55,7 +55,7 @@
 <output>
 	{
 		available < 100_000
-		? `Only ${prettyBytes(available)} available`
-		: `${prettyBytes(used)} used`
+		? `仅剩 ${prettyBytes(available)}`
+		: `已使用 ${prettyBytes(used)}`
 	}
 </output>

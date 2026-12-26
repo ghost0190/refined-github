@@ -32,7 +32,7 @@ function add(menu: HTMLUListElement): void {
 	// Only on permalinks and archived repos
 	$optional('[id$="--trailing-visual"]', link)?.remove();
 
-	$('[id$="--label"]', link).textContent = 'Download directory';
+	$('[id$="--label"]', link).textContent = '下载目录';
 
 	menu.prepend(item);
 }

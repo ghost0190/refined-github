@@ -48,7 +48,7 @@
 
 		const parsed = JSON.parse(trimmed) as unknown;
 		if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-			throw new TypeError('Variables must be a JSON object.');
+			throw new TypeError('变量必须是 JSON 对象。');
 		}
 
 		return parsed as JsonObject;
@@ -92,10 +92,10 @@
 </script>
 
 <main>
-	<Header title="GraphQL tester"></Header>
+	<Header title="GraphQL 测试工具"></Header>
 
 	<form bind:this={form} onsubmit={runQuery}>
-		<label for="query">Query</label>
+		<label for="query">查询</label>
 		<textarea
 			id="query"
 			spellcheck="false"
@@ -105,7 +105,7 @@
 			onkeydown={submitOnShortcut}
 		></textarea>
 
-		<label for="variables">Variables (JSON, optional)</label>
+		<label for="variables">变量（JSON，可选）</label>
 		<textarea
 			id="variables"
 			spellcheck="false"
@@ -117,9 +117,9 @@
 			onkeydown={submitOnShortcut}
 		></textarea>
 
-		<button disabled={loading}>{loading ? 'Running…' : 'Run query'}</button>
+		<button disabled={loading}>{loading ? '运行中…' : '执行查询'}</button>
 
-		<label for="response">Response</label>
+		<label for="response">响应</label>
 		<textarea
 			id="response"
 			readonly

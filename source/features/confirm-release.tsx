@@ -4,7 +4,7 @@ import * as pageDetect from 'github-url-detection';
 import features from '../feature-manager.js';
 
 function handleSubmit(event: DelegateEvent<Event, HTMLElement>): void {
-	if (confirm('Are you sure you want to publish this release?')) {
+	if (confirm('确定要发布此发行版吗？')) {
 		return;
 	}
 

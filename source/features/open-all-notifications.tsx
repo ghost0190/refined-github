@@ -81,14 +81,14 @@ function addSelectedButton(selectedActionsGroup: HTMLElement): void {
 		'.js-notifications-mark-all',
 		<button
 			ref={withTooltipRef({
-				label: 'Open selected notifications',
+				label: '打开选中的通知',
 				shortcut: 'p',
 			})}
 			type="button"
 			className={cx('btn btn-sm mr-2 tmp-mr-2', openSelected.class)}
 			data-hotkey="p"
 		>
-			<LinkExternalIcon className="mr-1 tmp-mr-1" />Open
+			<LinkExternalIcon className="mr-1 tmp-mr-1" />打开
 		</button>,
 	);
 }
@@ -101,11 +101,11 @@ function addToRepoGroup(markReadButton: HTMLElement): void {
 
 	markReadButton.before(
 		<button
-			ref={withTooltipRef({label: 'Open all unread notifications from this repo', direction: 'w'})}
+			ref={withTooltipRef({label: '打开此仓库的全部未读通知', direction: 'w'})}
 			type="button"
 			className={cx('btn btn-sm mr-2 tmp-mr-2', openUnread.class)}
 		>
-			<LinkExternalIcon width={16} /> Open unread
+			<LinkExternalIcon width={16} /> 打开未读
 		</button>,
 	);
 }
@@ -117,7 +117,7 @@ function addToMainHeader(notificationHeader: HTMLElement): void {
 
 	notificationHeader.append(
 		<button className={cx('btn btn-sm ml-auto d-none', openUnread.class)} type="button">
-			<LinkExternalIcon className="mr-1 tmp-mr-1" />Open all unread
+			<LinkExternalIcon className="mr-1 tmp-mr-1" />打开全部未读通知
 		</button>,
 	);
 }

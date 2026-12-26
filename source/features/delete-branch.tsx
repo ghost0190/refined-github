@@ -25,7 +25,7 @@ async function deleteBranch(branchName: string): Promise<void> {
 async function handleClickDeletion(): Promise<void> {
 	const branchName = getCurrentGitRef()!;
 
-	if (!confirm(`\`${branchName}\` will be deleted. Are you sure?`)) {
+	if (!confirm(`\`${branchName}\` 将被删除。确认删除吗？`)) {
 		return;
 	}
 

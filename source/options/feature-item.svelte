@@ -48,12 +48,12 @@
 	<label class="feature-name" for={fieldId}>{id}</label>
 	{#if hotfixIssue}
 		<span class="hotfix-notice">
-			(Disabled due to <DomChef
+			（因以下问题禁用： <DomChef
 				as={() => createRghIssueLink(hotfixIssue, true)}
-			/>)
+			/>）
 		</span>
 	{/if}
-	<a href={getFeatureUrl(id)} class="feature-link">source</a>
+	<a href={getFeatureUrl(id)} class="feature-link">源码</a>
 	<input
 		bind:this={screenshotToggle}
 		hidden
@@ -66,7 +66,7 @@
 			class="screenshot-link"
 			onclick={toggleScreenshot}
 		>
-			screenshot
+			预览截图
 		</a>
 	{/if}
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
@@ -77,7 +77,7 @@
 			src={screenshot}
 			loading="lazy"
 			class="screenshot"
-			alt={`Screenshot of ${id} feature`}
+			alt={`${id} 功能截图`}
 		/>
 	{/if}
 </div>

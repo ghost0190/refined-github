@@ -90,7 +90,7 @@
 			expandTokenSection();
 			throw error instanceof TokenExpiredError
 				? error
-				: new Error(`${error.message} (expired?)`, {cause: error});
+				: new Error(`${error.message} （可能已过期）`, {cause: error});
 		}
 	}
 
@@ -116,20 +116,15 @@
 		<li>
 			{@render validationIcon(getScopeState(scope, scopes))}
 			{#if scope === 'valid_token'}
-				The token enables <a href={apiFeaturesUrl}>some features</a>
-				to <strong>read</strong> data from public repositories
+				令牌允许<a href={apiFeaturesUrl}>部分功能</a><strong>读取</strong>公开仓库的数据
 			{:else if scope === 'public_repo'}
-				The <code>public_repo</code> scope lets them <strong>edit</strong> your
-				public repositories
+				<code>public_repo</code> 权限允许这些功能<strong>修改</strong>你的公开仓库
 			{:else if scope === 'repo'}
-				The <code>repo</code> scope lets them <strong>edit private</strong>
-				repositories as well
+				<code>repo</code> 权限也允许这些功能<strong>修改私有</strong>仓库
 			{:else if scope === 'read:project'}
-				The <code>read:project</code> scope lets them determine if a repo/org
-				uses projects
+				<code>read:project</code> 权限允许识别仓库或组织是否使用 Projects
 			{:else if scope === 'workflow'}
-				The <code>workflow</code> scope lets them
-				<strong>edit workflow files</strong>
+				<code>workflow</code> 权限允许<strong>修改工作流文件</strong>
 				<code>.github/workflows/*.yml</code>
 			{/if}
 		</li>
@@ -137,7 +132,7 @@
 	{#if scopes?.includes('delete_repo')}
 		<li>
 			{@render validationIcon('valid')}
-			The <code>delete_repo</code> scope enables <a
+			<code>delete_repo</code> 权限启用 <a
 				href={getFeatureUrl('quick-repo-deletion' as string & {feature: true})}
 			>quick-repo-deletion</a>
 		</li>
@@ -145,7 +140,7 @@
 {/snippet}
 
 {#snippet compactScopesList(scopes?: string[])}
-	<span class="compact-scopes" aria-label="Token scopes">
+	<span class="compact-scopes" aria-label="令牌权限范围">
 		{#each STANDARD_SCOPES as scope (scope)}
 			{@render validationIcon(getScopeState(scope, scopes), scope)}
 		{/each}
@@ -167,7 +162,7 @@
 		hidden={!isEmpty}
 		type="text"
 		name="personalToken[]"
-		placeholder="Paste token"
+		placeholder="粘贴令牌"
 		spellcheck="false"
 		autocomplete="off"
 		autocapitalize="off"
@@ -182,7 +177,7 @@
 		{/await}
 	{/if}
 	{#await tokenPromise}
-		<span>Validating…</span>
+		<span>正在验证…</span>
 	{:then result}
 		<span>
 			{result?.message ?? ''}
@@ -195,15 +190,15 @@
 	{/await}
 	{#if !isEmpty}
 		<button type="button" onclick={copy}>
-			{copied ? 'Copied' : 'Copy token'}
+			{copied ? '已复制' : '复制令牌'}
 		</button>
-		<button type="button" onclick={remove}>Remove</button>
+		<button type="button" onclick={remove}>移除</button>
 	{/if}
 	{#if active && !last}
 		{#await settled then result}
 			{#if result}
 				<button type="button" onclick={() => reveal(index + 1)}>
-					Add user
+					添加用户
 				</button>
 			{/if}
 		{/await}

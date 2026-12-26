@@ -18,7 +18,7 @@ async function reload(_: unknown, tab: chrome.tabs.Tab): Promise<void> {
 		await chrome.tabs.reload(tab.id);
 	} else {
 		// TODO: Use https://github.com/fregante/webext-events/issues/31 to disable the item instead
-		await webextAlert('Refined GitHub is already not running on this page');
+		await webextAlert('Refined GitHub 未在此页面运行');
 	}
 }
 
@@ -27,7 +27,7 @@ export default function addReloadWithoutContentScripts(): void {
 
 	void createContextMenu({
 		id: 'reload-without-content-scripts',
-		title: 'Reload without Refined GitHub',
+		title: '重新加载且停用 Refined GitHub',
 		contexts: ['action'],
 		onclick: reload,
 	});

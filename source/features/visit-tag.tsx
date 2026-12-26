@@ -36,7 +36,7 @@ async function addLink(branchSelectorElement: HTMLButtonElement): Promise<void> 
 		<a
 			className="btn px-2 tmp-px-2 tooltipped tooltipped-se rgh-visit-tag"
 			href={buildRepoUrl('releases/tag', tag)}
-			aria-label="Visit tag"
+			aria-label="查看标签"
 		>
 			<ArrowUpRightIcon />
 		</a>,

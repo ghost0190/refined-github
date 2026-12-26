@@ -69,7 +69,7 @@ async function discardChanges(
 		: restoreOldFile; // Changes
 
 	const {nameWithOwner, branch: prBranch} = getBranches().head;
-	progress('Committing…');
+	progress('正在提交…');
 
 	await api.v4(
 		`
@@ -126,7 +126,7 @@ async function handleClick(event: DelegateEvent<MouseEvent, HTMLButtonElement>):
 	const filenames = getFilenames(menuItem);
 
 	const commitTitle = prompt(
-		'Are you sure you want to discard these changes? Enter the commit title',
+		'确定要放弃这些修改吗？请输入提交标题',
 		'Discard changes to ' + filenames.original,
 	);
 
@@ -135,8 +135,8 @@ async function handleClick(event: DelegateEvent<MouseEvent, HTMLButtonElement>):
 	}
 
 	await showToast(async progress => discardChanges(progress, filenames.original, filenames.new, commitTitle), {
-		message: 'Loading info…',
-		doneMessage: 'Changes discarded',
+		message: '正在加载信息…',
+		doneMessage: '已放弃修改',
 	});
 
 	// Hide file from view
@@ -158,7 +158,7 @@ function addLegacyMenuItem(editFile: HTMLAnchorElement): void {
 			role="menuitem"
 			type="button"
 		>
-			Discard changes
+			放弃修改
 		</button>,
 	);
 }
@@ -181,7 +181,7 @@ function handleMenuOpening({delegateTarget: menuButton}: DelegateEvent): void {
 		link.ariaKeyShortcuts = 'd';
 		link.removeAttribute('href');
 		link.removeAttribute('aria-labelledby');
-		$('[class^="prc-ActionList-ItemLabel"]', discardItem).textContent = 'Discard changes';
+		$('[class^="prc-ActionList-ItemLabel"]', discardItem).textContent = '放弃修改';
 		$('[class^="prc-ActionList-LeadingVisual"]', discardItem).replaceChildren(<UndoIcon />);
 
 		editFile.after(discardItem);

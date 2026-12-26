@@ -113,7 +113,7 @@ function addDropdownLink(menu: HTMLElement, timestamp: string): void {
 			href={buildRepoUrl(`tree/HEAD@{${timestamp}}`)}
 			className={cx('dropdown-item btn-link', linkifiedUrlClass)}
 			role="menuitem"
-			title="Browse repository like it appeared on this day"
+			title="浏览这一天的仓库版本"
 		>
 			View repo at this time
 		</a>,
@@ -136,7 +136,7 @@ function addDropdownLinkReact({delegateTarget}: DelegateEvent): void {
 			href={buildRepoUrl(`tree/HEAD@{${timestamp}}`)}
 			className={cx(menuItemContentWrapper.className, linkifiedUrlClass)}
 			role="menuitem"
-			title="Browse repository like it appeared on this day"
+			title="浏览这一天的仓库版本"
 			aria-keyshortcuts="v"
 		/>
 	);

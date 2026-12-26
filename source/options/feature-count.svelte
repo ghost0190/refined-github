@@ -27,10 +27,10 @@
 		}
 
 		if (uncheckedCount === totalCount) {
-			return '(JS off… are you breaking up with me?)';
+			return '（JavaScript 功能全部关闭）';
 		}
 
-		return `(${uncheckedCount} off)`;
+		return `（已关闭 ${uncheckedCount} 项）`;
 	});
 
 	$effect(() => {

@@ -6,16 +6,11 @@
 	import highlightText from '../helpers/highlight-text.js';
 	import {brokenFeatures} from '../helpers/hotfix.js';
 	import FeatureItem from './feature-item.svelte';
+	import {getFeatureSearchText, getSearchKeywords, localizeDescription} from './feature-search.js';
 
 	let filterText = $state('');
 	let list = $state<HTMLElement>();
-	const keywords = $derived(
-		filterText
-			.toLowerCase()
-			.replaceAll(/\W/g, ' ')
-			.split(/\s+/)
-			.filter(Boolean),
-	);
+	const keywords = $derived(getSearchKeywords(filterText));
 	// This will attempt to load the hotfixes because we do want an up-to-date options page
 	const hotfixesPromise = brokenFeatures.get();
 
@@ -49,15 +44,14 @@
 <p>
 	<input
 		type="text"
-		placeholder="Find features"
+		placeholder="搜索功能（支持中文或英文 ID）"
 		spellcheck="false"
 		autocomplete="off"
 		autocapitalize="off"
 		bind:value={filterText}
 	>
 	<small style:opacity="80%">
-		Use the "Identify feature" section below if you can't find what you're
-		looking for.
+		找不到功能？请使用下方的“识别功能”。
 	</small>
 </p>
 
@@ -66,7 +60,7 @@
 		{#each activeFeatures as feature (feature.id)}
 			{
 				const searchText = $derived(
-					`${feature.id} ${feature.description}`.toLowerCase(),
+					getFeatureSearchText(feature.id, feature.description),
 				)
 			}
 			{
@@ -83,7 +77,7 @@
 			>
 				<FeatureItem
 					id={feature.id}
-					description={feature.description}
+					description={localizeDescription(feature.id, feature.description)}
 					screenshot={feature.screenshot}
 					hotfixIssue={hotfixIssue}
 				/>

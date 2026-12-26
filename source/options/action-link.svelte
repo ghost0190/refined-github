@@ -9,10 +9,9 @@
 </script>
 {#if !hidden}
 	<details id="action">
-		<summary><DomChef as={LinkIcon} /> Button link</summary>
+		<summary><DomChef as={LinkIcon} /> 工具栏按钮链接</summary>
 		<div>
-			<p>You can pick what page opens when you click the Refined GitHub icon in
-				the browser toolbar</p>
+			<p>可选择点击浏览器工具栏 Refined GitHub 图标时打开的页面。</p>
 			<p>
 				<input
 					type="url"
@@ -21,7 +20,7 @@
 					autocomplete="off"
 				>
 			</p>
-			<p>If left empty, clicking it will open this options page.</p>
+			<p>留空时，点击图标会打开本设置页。</p>
 		</div>
 	</details>
 {/if}

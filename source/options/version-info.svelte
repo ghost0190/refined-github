@@ -14,9 +14,9 @@
 <output>
 	{version}
 	{#if wasReleasedLongAgo(releaseAgeInDays)}
-		— Released {releaseAgeInDays} days ago.
+		— 发布于 {releaseAgeInDays} 天前。
 		<a href="https://github.com/refined-github/refined-github#install">
-			A newer version may be available
+			可能有较新版本
 		</a>
 	{/if}
 </output>

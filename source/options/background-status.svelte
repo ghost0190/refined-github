@@ -13,10 +13,9 @@
 {#await ping then response}
 	{#if response !== 'pong'}
 		<p class="error-banner">
-			It seems that the background page failed to load. This breaks some
-			features. Please <a
+			后台页面加载失败，部分功能可能无法使用。请 <a
 				href="https://github.com/refined-github/refined-github/issues/new?template=1_bug_report.yml"
-			>report it</a>.
+			>报告问题</a>.
 		</p>
 	{/if}
 {/await}

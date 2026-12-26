@@ -68,7 +68,7 @@ async function handleAltClick(event: DelegateEvent<MouseEvent, HTMLElement>): Pr
 	$optional<HTMLDialogElement>('#' + event.delegateTarget.getAttribute('data-show-dialog-id')!)?.close();
 
 	const {nameWithOwner} = getRepo()!;
-	if (!confirm(`⚠️${nameWithOwner}⚠️ will be deleted. Are you sure?`)) {
+	if (!confirm(`⚠️${nameWithOwner}⚠️ 将被删除。确认删除吗？`)) {
 		return;
 	}
 

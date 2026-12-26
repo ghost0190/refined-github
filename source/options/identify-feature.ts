@@ -9,14 +9,14 @@ async function confirmAndReload(_menuInfo: unknown, tab: chrome.tabs.Tab): Promi
 		await startFeatureIdentification(new URL(tab.url).origin);
 		await chrome.tabs.reload(tab.id);
 	} else {
-		await alert('Refined GitHub is not running on this page');
+		await alert('Refined GitHub 未在此页面运行');
 	}
 }
 
 export default function addIdentifyFeatureContextMenu(): void {
 	void createContextMenu({
 		id: 'identify-feature',
-		title: 'Reload page and identify feature…',
+		title: '重新加载并识别功能…',
 		contexts: ['action'],
 		onclick: confirmAndReload,
 	});

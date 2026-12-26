@@ -1,8 +1,9 @@
 {
 	"$schema": "https://json.schemastore.org/chrome-manifest",
-	"name": "Refined GitHub",
+	"name": "Refined GitHub 简体中文",
 	"version": "0.0.0",
-	"description": "Simplifies the GitHub interface and adds useful features",
+	"version_name": "2026.12.24-317a7a6 中文试用版",
+	"description": "简化 GitHub 界面并添加实用功能（社区简体中文改版）",
 	"homepage_url": "https://github.com/refined-github/refined-github",
 	"manifest_version": 3,
 	"minimum_chrome_version": "140",

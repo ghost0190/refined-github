@@ -30,7 +30,7 @@ function linkify(item: HTMLElement): void {
 		if (!elementExists(':scope > .rgh-latest-comment-link', item)) {
 			item.append(
 				<a href={url.href} className="rgh-latest-comment-link">
-					<span className="sr-only">Latest comment</span>
+					<span className="sr-only">最新评论</span>
 				</a>,
 			);
 		}
